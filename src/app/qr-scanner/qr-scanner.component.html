@@ -1,0 +1,16 @@
+<div class  = "qr-container">
+    <h3>QR Code Scanner</h3>
+
+    <div id="reader" style="width: 300px;"></div>
+
+    <br /> 
+
+    <button (click)="startScanner()" *ngIf="!isScanning">Start Scanner</button>
+    <button (click)="stopScanner()" *ngIf="isScanning">Stop Scanner</button>
+
+    <div *ngIf="scannedResult">
+        <h4> Scanner Result:</h4>
+        <p>{{scannedResult }}</p>
+    </div>
+
+</div>
