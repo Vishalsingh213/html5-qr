@@ -1,4 +1,4 @@
-import { Component, OnDestroy } from '@angular/core';
+import { Component } from '@angular/core';
 import { Html5Qrcode } from 'html5-qrcode';
 
 @Component({
@@ -6,34 +6,86 @@ import { Html5Qrcode } from 'html5-qrcode';
   templateUrl: './qr-scanner.component.html',
   styleUrls: ['./qr-scanner.component.css']
 })
-export class QrScannerComponent implements OnDestroy {
+export class QrScannerComponent {
+  alphaCode = '';
+  numericalCode = '';
 
+  private readonly alphaPattern = /^[A-Z0-9]{6}$/;
+  private readonly numericalPattern = /^LGC-\d{4}-\d{4}-\d{4}$/;
+
+  get isAlphaValid(): boolean {
+    return this.alphaPattern.test(this.alphaCode.trim());
+  }
+
+  get isNumericalValid(): boolean {
+    return this.numericalPattern.test(this.numericalCode.trim());
+  }
+
+  get isFormValid(): boolean {
+    return this.isAlphaValid && this.isNumericalValid;
+  }
+  
   qrCode: Html5Qrcode | undefined;
   isScanning = false;
   scannedResult: string | null = null;
 
   startScanner() {
-    this.qrCode = new Html5Qrcode("reader");
+    if (this.isScanning) {
+      return;
+    }
 
-    this.qrCode.start(
-      {facingMode: "environment"}, //back camera
-      {
-        fps: 10,
-        qrbox: 250
-      },
-      (decodeText) => {
-        console.log("QR code",decodeText);
-        this.scannedResult = decodeText;
+    const scannerHostId = document.getElementById('cameraPreview') ? 'cameraPreview' : 'reader';
+    this.qrCode = new Html5Qrcode(scannerHostId);
 
-        //Auto stop after successful scan
-        this.stopScanner();
-      },
-      (errorMessage) => {
-        console.warn(`QR code no match: ${errorMessage}`);
-      }
-    ).then(() => {
-      console.error("Start camera error");;
-    });
+    this.qrCode
+      .start(
+        { facingMode: 'environment' },
+        {
+          fps: 10,
+          qrbox: 250
+        },
+        (decodeText) => {
+          const cleanedText = decodeText.replace(/\s+/g, '').toUpperCase();
+          this.scannedResult = cleanedText;
+
+          let foundMatch = false;
+          const applyScannedValue = (value: string) => {
+            if (this.alphaPattern.test(value)) {
+              this.alphaCode = value;
+              foundMatch = true;
+              return;
+            }
+
+            if (this.numericalPattern.test(value)) {
+              this.numericalCode = value;
+              foundMatch = true;
+            }
+          };
+
+          if (cleanedText.includes(',')) {
+            cleanedText
+              .split(',')
+              .map((part) => part.trim())
+              .filter((part) => part.length > 0)
+              .forEach((part) => applyScannedValue(part));
+          } else {
+            applyScannedValue(cleanedText);
+          }
+
+          if (foundMatch) {
+            this.stopScanner();
+          }
+        },
+        (errorMessage) => {
+          console.warn(`QR code no match: ${errorMessage}`);
+        }
+      )
+      .then(() => {
+        this.isScanning = true;
+      })
+      .catch((err) => {
+        console.error('Start camera error', err);
+      });
   }
 
   stopScanner(){
@@ -50,5 +102,4 @@ export class QrScannerComponent implements OnDestroy {
       this.qrCode.stop().catch(() => {});
     }
   }
-
 }

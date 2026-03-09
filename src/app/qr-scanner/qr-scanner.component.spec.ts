@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { FormsModule } from '@angular/forms';
 
 import { QrScannerComponent } from './qr-scanner.component';
 
@@ -8,7 +9,8 @@ describe('QrScannerComponent', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      declarations: [QrScannerComponent]
+      declarations: [QrScannerComponent],
+      imports: [FormsModule]
     });
     fixture = TestBed.createComponent(QrScannerComponent);
     component = fixture.componentInstance;

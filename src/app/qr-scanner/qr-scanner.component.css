@@ -1,9 +1,138 @@
-.qr-container {
-  text-align: center;
+.scanner-modal {
+  max-width: 450px;
+  margin: 24px auto;
+  padding: 20px;
+  border: 1px solid #d9e2ec;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+  font-family: Arial, sans-serif;
 }
 
-button {
-  padding: 6px 12px;
-  margin: 5px;
+.scanner-header h2 {
+  margin: 0 0 6px;
+  font-size: 24px;
+}
+
+.scanner-header p {
+  margin: 0 0 16px;
+  color: #52606d;
+  font-size: 14px;
+}
+
+.scanner-section {
+  padding: 16px;
+  margin-bottom: 18px;
+  text-align: center;
+  border: 1px dashed #bcccdc;
+  border-radius: 10px;
+  background: #f8fbff;
+}
+
+.camera-icon {
+  font-size: 40px;
+  margin-bottom: 8px;
+}
+
+.scanner-ready {
+  margin: 0 0 10px;
+  font-weight: 600;
+}
+
+.scanner-instruction {
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: #616e7c;
+}
+
+#cameraPreview {
+  min-height: 120px;
+  margin-top: 12px;
+  border: 1px solid #d9e2ec;
+  border-radius: 8px;
+  background: #eef5ff;
+}
+
+.form-group {
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #bcccdc;
+  border-radius: 8px;
+  box-sizing: border-box;
+  font-size: 14px;
+}
+
+.form-group small {
+  display: block;
+  margin-top: 6px;
+  color: #616e7c;
+  font-size: 12px;
+}
+
+.preview-section h3 {
+  margin: 2px 0 8px;
+  font-size: 16px;
+}
+
+.preview-box {
+  min-height: 42px;
+  padding: 10px 12px;
+  border: 1px solid #d9e2ec;
+  border-radius: 8px;
+  background: #f7f9fb;
+  color: #334e68;
+  display: flex;
+  align-items: center;
+}
+
+.footer-actions {
+  margin-top: 18px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.btn {
+  border: none;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 14px;
   cursor: pointer;
-} 
+}
+
+.btn-primary {
+  background: #1e73d8;
+  color: #ffffff;
+}
+
+.btn-cancel {
+  background: #d64545;
+  color: #ffffff;
+}
+
+.btn-save {
+  background: #1f8f4e;
+  color: #ffffff;
+}
+
+.btn-save:disabled {
+  background: #9fb3c8;
+  cursor: not-allowed;
+}
+
+@media (max-width: 540px) {
+  .scanner-modal {
+    margin: 12px;
+    padding: 16px;
+  }
+}

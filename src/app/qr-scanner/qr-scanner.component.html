@@ -1,16 +1,58 @@
-<div class  = "qr-container">
-    <h3>QR Code Scanner</h3>
+<div class="scanner-modal">
+  <div class="scanner-header">
+    <h2>Barcode Scanner</h2>
+    <p>Lab: eGFR (Non-Black)</p>
+  </div>
 
-    <div id="reader" style="width: 300px;"></div>
+  <div class="scanner-section">
+    <div class="camera-icon">&#128247;</div>
+    <p class="scanner-ready">Ready to Scan Barcode</p>
+    <button  (click)="startScanner()" type="button" class="btn btn-primary">Start Camera</button>
+    <p class="scanner-instruction">
+      Position your lab kit barcode in good lighting for best OCR results
+    </p>
+    <div id="cameraPreview"></div>
+  </div>
 
-    <br /> 
+  <div class="form-group">
+    <label for="alphaCode">Alpha Code *</label>
+    <input
+      id="alphaCode"
+      name="alphaCode"
+      type="text"
+      maxlength="6"
+      pattern="^[A-Z0-9]{6}$"
+      placeholder="e.g., CJZUVC"
+      [(ngModel)]="alphaCode"
+    />
+    <small>Exactly 6 alphanumeric characters</small>
+  </div>
 
-    <button (click)="startScanner()" *ngIf="!isScanning">Start Scanner</button>
-    <button (click)="stopScanner()" *ngIf="isScanning">Stop Scanner</button>
+  <div class="form-group">
+    <label for="numericalCode">Numerical Code *</label>
+    <input
+      id="numericalCode"
+      name="numericalCode"
+      type="text"
+      pattern="^LGC-\d{4}-\d{4}-\d{4}$"
+      placeholder="e.g., LGC-0960-0161-1133"
+      [(ngModel)]="numericalCode"
+    />
+    <small>Format: LGC-0000-0000-0000</small>
+  </div>
 
-    <div *ngIf="scannedResult">
-        <h4> Scanner Result:</h4>
-        <p>{{scannedResult }}</p>
+  <div class="preview-section">
+    <h3>Combined Barcode Preview</h3>
+    <div class="preview-box">
+      <span *ngIf="alphaCode.trim() && numericalCode.trim(); else emptyPreview">
+        {{ alphaCode.trim() }}, {{ numericalCode.trim() }}
+      </span>
+      <ng-template #emptyPreview>Enter both codes above</ng-template>
     </div>
+  </div>
 
+  <div class="footer-actions">
+    <button type="button" class="btn btn-cancel">Cancel</button>
+    <button type="button" class="btn btn-save" [disabled]="!isFormValid">Save</button>
+  </div>
 </div>
